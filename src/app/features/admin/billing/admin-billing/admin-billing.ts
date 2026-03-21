@@ -18,6 +18,8 @@ export class AdminBilling {
   readonly pendingAmount = computed(() => this.billingService.pendingAmount());
   readonly totalInvoices = computed(() => this.invoices().length);
 
+  readonly filterTabs: readonly (InvoiceStatus | 'ALL')[] = ['ALL', 'DRAFT', 'ISSUED', 'PAID', 'CANCELLED'];
+
   readonly filterStatus = signal<InvoiceStatus | 'ALL'>('ALL');
 
   readonly filteredInvoices = computed(() => {

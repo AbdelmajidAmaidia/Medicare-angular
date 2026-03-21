@@ -33,7 +33,7 @@
 
           <!-- Partie droite : Auth -->
           <div class="d-flex gap-2 align-items-center">
-            <ng-container *ngIf="(auth.user$ | async) as user; else loggedOut">
+            @if ((auth.user$ | async); as user) {
               <span class="small text-muted">
                 Bonjour, {{ user.fullName }}
               </span>
@@ -42,9 +42,7 @@
                       (click)="auth.logout()">
                 Logout
               </button>
-            </ng-container>
-
-            <ng-template #loggedOut>
+            } @else {
               <button class="btn btn-outline-primary btn-sm"
                       type="button"
                       (click)="auth.loginAs('PATIENT')">
@@ -55,7 +53,7 @@
                       (click)="auth.loginAs('ADMIN')">
                 Login Admin
               </button>
-            </ng-template>
+            }
           </div>
 
         </div>

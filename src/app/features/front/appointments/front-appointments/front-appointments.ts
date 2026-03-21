@@ -13,6 +13,8 @@ export class FrontAppointments {
   private readonly appointmentService = inject(AppointmentService);
 
   readonly appointments = this.appointmentService.appointments;
+  readonly filterTabs: readonly (AppointmentStatus | 'ALL')[] = ['ALL', 'SCHEDULED', 'CONFIRMED', 'COMPLETED', 'CANCELLED'];
+
   readonly filterStatus = signal<AppointmentStatus | 'ALL'>('ALL');
 
   readonly filteredAppointments = computed(() => {

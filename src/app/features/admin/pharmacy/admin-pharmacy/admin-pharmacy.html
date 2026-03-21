@@ -33,10 +33,11 @@
   <!-- Search -->
   <div class="mb-3">
     <input
+      #searchInput
       type="search"
       class="form-control"
       placeholder="Search by name or category..."
-      (input)="setSearch($any($event.target).value)" />
+      (input)="setSearch(searchInput.value)" />
   </div>
 
   <!-- Medications Table -->

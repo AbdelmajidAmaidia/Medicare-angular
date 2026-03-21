@@ -4,12 +4,12 @@
   <!-- Filter Tabs -->
   <div class="mb-3">
     <div class="btn-group" role="group">
-      @for (tab of ['ALL', 'SCHEDULED', 'CONFIRMED', 'COMPLETED', 'CANCELLED']; track tab) {
+      @for (tab of filterTabs; track tab) {
         <button type="button"
                 class="btn btn-sm"
                 [class.btn-primary]="filterStatus() === tab"
                 [class.btn-outline-secondary]="filterStatus() !== tab"
-                (click)="setFilter($any(tab))">
+                (click)="setFilter(tab)">
           {{ tab }}
         </button>
       }
