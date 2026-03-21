@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { BillingService } from '../../../../data-access/services/billing.service';
 
@@ -16,14 +16,13 @@ export class FrontBilling {
   readonly totalPaid = computed(() => this.billingService.totalRevenue());
   readonly totalPending = computed(() => this.billingService.pendingAmount());
 
-  readonly expandedId = computed(() => '');
-  private _expandedId = '';
+  private readonly _expandedId = signal('');
 
   isExpanded(id: string): boolean {
-    return this._expandedId === id;
+    return this._expandedId() === id;
   }
 
   toggleExpand(id: string): void {
-    this._expandedId = this._expandedId === id ? '' : id;
+    this._expandedId.set(this._expandedId() === id ? '' : id);
   }
 }
