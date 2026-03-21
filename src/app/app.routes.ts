@@ -9,12 +9,16 @@ import { AdminPharmacy } from './features/admin/pharmacy/admin-pharmacy/admin-ph
 
 import { FrontHome } from './features/front/front-home/front-home';
 import { FrontAppointments } from './features/front/appointments/front-appointments/front-appointments';
-import { FrontBilling} from './features/front/billing/front-billing/front-billing';
+import { FrontBilling } from './features/front/billing/front-billing/front-billing';
+
+import { authGuard } from './core/auth/auth-guard';
+import { roleGuard } from './core/auth/role-guard';
 
 export const routes: Routes = [
   {
     path: 'admin',
     component: AdminLayoutComponent,
+    canActivate: [authGuard, roleGuard(['ADMIN', 'DOCTOR', 'PHARMACIST', 'LAB', 'SUPPORT'])],
     children: [
       { path: '', component: AdminDashboard },
       { path: 'billing', component: AdminBilling },
@@ -26,8 +30,8 @@ export const routes: Routes = [
     component: FrontLayoutComponent,
     children: [
       { path: '', component: FrontHome },
-      { path: 'appointments', component: FrontAppointments},
-      { path: 'billing', component: FrontBilling },
+      { path: 'appointments', component: FrontAppointments, canActivate: [authGuard] },
+      { path: 'billing', component: FrontBilling, canActivate: [authGuard] },
     ],
   },
   { path: '', pathMatch: 'full', redirectTo: 'app' },

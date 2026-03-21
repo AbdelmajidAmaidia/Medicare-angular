@@ -1,0 +1,9 @@
+.front-appointments {
+  .appointment-card {
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: translateX(2px);
+    }
+  }
+}
